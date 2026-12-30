@@ -12,12 +12,12 @@ export function registerGenerateTools(server: McpServer): void {
     {
       name: "generate_image_to_3d",
       description:
-        "Generate a mesh from a reference image via a configured image-to-3D backend (Hunyuan3D local / Tripo / Meshy / Rodin) — the realistic path for organic/photoreal content. Returns imported object names. With no backend configured returns errorCode BACKEND_NOT_CONFIGURED plus how to enable it; fall back to the parametric/primitive path meanwhile.",
+        "Generate and import a mesh from a JPEG, PNG or WebP reference image using Meshy. Requires BLENDER_AGENT_IMG23D_BACKEND=meshy and BLENDER_AGENT_IMG23D_KEY or MESHY_API_KEY in Blender's environment. Sends the image to Meshy using your API credits and returns imported object names.",
       inputSchema: {
         imagePath: z.string().describe("Path to the reference image."),
         name: z.string().optional().describe("Name for the generated object."),
-        targetPolycount: z.number().int().positive().optional().describe("Desired tri budget."),
-        removeBackground: z.boolean().optional().describe("Ask the backend to matte the subject."),
+        targetPolycount: z.number().int().positive().optional().describe("Desired triangle count after remeshing (100 to 300000)."),
+        removeBackground: z.boolean().optional().describe("Request background removal. Meshy does not support this option."),
         importInto: z.string().optional().describe("Collection to import the result into."),
       },
       handler: passthroughPost("/generate/image_to_3d", { timeoutMs: 900_000 }),

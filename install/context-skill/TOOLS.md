@@ -253,7 +253,7 @@ Builders shipped at v1.0: `chair_beach`, `table_dining`, `stool_bar`, `human_bas
 
 ## Generative (image-to-3D)
 
-`generate_image_to_3d` — wraps a configurable external generator (provider chosen at addon-load via env). Returns an imported mesh, slotted into the scene like any other object.
+`generate_image_to_3d` — generates and imports a mesh from a JPEG, PNG, or WebP image using Meshy. To opt in, set `BLENDER_AGENT_IMG23D_BACKEND=meshy` and `BLENDER_AGENT_IMG23D_KEY` (or `MESHY_API_KEY`) in Blender's environment before launching it. The image is uploaded to Meshy and generation uses the account's API credits. `targetPolycount` requests a remeshed triangle count; `removeBackground` is not supported.
 
 ---
 
